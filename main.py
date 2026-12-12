@@ -70,18 +70,26 @@ def cell_bfs(grid, start, goal, w):
             if p == goal:
                 return dist
             n = p + 1
+            if n == goal:
+                return dist + 1
             if grid[n] != 35 and not visited[n]:
                 visited[n] = 1
                 append(n)
             n = p - 1
+            if n == goal:
+                return dist + 1
             if grid[n] != 35 and not visited[n]:
                 visited[n] = 1
                 append(n)
             n = p + w
+            if n == goal:
+                return dist + 1
             if grid[n] != 35 and not visited[n]:
                 visited[n] = 1
                 append(n)
             n = p - w
+            if n == goal:
+                return dist + 1
             if grid[n] != 35 and not visited[n]:
                 visited[n] = 1
                 append(n)
